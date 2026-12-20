@@ -1,0 +1,32 @@
+{
+  "$schema": "https://11i.xyz/schemas/iuiu-manifest.v1.json",
+  "name": "Afterglow",
+  "shortName": "Afterglow",
+  "tagline": "Two foxes. Eight letters. A bridge of stars.",
+  "description": "Fly through a moonlit valley to find your sister and rebuild the bridge that divided two families. Share a link, weave a ribbon between foxes and pulse in harmony to freeze the shadows. Eight story nights, four solo challenges and an original instrumental score.",
+  "controls": "Drag or use WASD / arrow keys to fly. Press Space or tap Pulse to gather lights and repel shadows. Carry lights back to the central lantern. In shared keyboard mode P2 uses arrows and Enter.",
+  "genre": "arcade",
+  "tags": [
+    "iuiu-jam",
+    "multiplayer",
+    "arcade",
+    "cooperative",
+    "story"
+  ],
+  "orientation": "any",
+  "ageRating": "everyone",
+  "themeColor": "#111632",
+  "splashBgColor": "#090f29",
+  "assets": {},
+  "build": {
+    "dir": "./dist",
+    "entryFile": "index.html",
+    "uiMode": "custom",
+    "autoInjectSdk": false
+  },
+  "distribute": {
+    "channels": "all_enabled",
+    "runPreflight": true,
+    "autoDistribute": true
+  }
+}

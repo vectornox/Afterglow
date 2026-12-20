@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Afterglow · The Dawn Chorus</title>
+<style>
+@font-face{font-family:C;src:url(cinzel.woff2)}@font-face{font-family:N;src:url(nunito.woff2)}
+*{box-sizing:border-box;touch-action:none;user-select:none}
+body{margin:0;background:#090f29;color:#fff5da;font:18px N;overflow:hidden;text-align:center}
+canvas{position:absolute;inset:0;width:100vw;height:100dvh}
+button{cursor:pointer;color:inherit;font:16px N;background:#101732cc;border:1px solid #fae5c566;border-radius:32px;padding:11px 21px;transition:.16s}
+button:hover,button:focus-visible{border-color:#fff4c8;box-shadow:0 0 23px #ffde9a55;transform:translateY(-2px)}
+button:active{transform:scale(.96)}
+.primary{color:#311d35;background:linear-gradient(#fff4cd,#ffbf72);box-shadow:0 3px 32px #ffb95345;border-color:#fff0bc;font-weight:bold}
+#menu,#panel,#over{position:absolute;top:50%;left:30%;width:min(55vw,760px);transform:translate(-50%,-50%);text-shadow:0 2px 15px #080d2c}
+h1,h2{font-family:C;font-weight:400;margin:0}h1{font-size:min(7.3vw,100px);letter-spacing:.035em;line-height:1.35;text-shadow:0 0 28px #ffc69166}h2{font-size:clamp(23px,4vw,42px)}
+small{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#ffd592}
+p{margin:10px auto 25px;line-height:1.5}section{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#menu section button{min-width:145px;font-size:18px}
+.sub{border:0;background:none;color:#e2e5ff;font-size:15px;padding:10px;margin-top:10px}
+#panel,#over{left:50%;width:min(94vw,540px);background:#0a1130f5;border:1px solid #fcd59866;border-radius:22px;padding:30px;max-height:94dvh;overflow:auto;touch-action:pan-y}
+#panel *,#over *{touch-action:pan-y}
+#music,#exit,#invite,#pulse,#hint,#toast{position:absolute}
+#music{top:12px;right:12px}#exit{top:12px;left:12px}#invite{top:12px;left:95px}
+#pulse{bottom:14px;right:18px;color:#ffdf9d;border-color:#ffdb93}
+#hint,#toast{left:50%;transform:translateX(-50%);bottom:22px;white-space:nowrap;text-shadow:0 2px 6px #000;font-size:16px}
+#toast{bottom:15%;background:#090e2ceb;border-radius:20px;padding:8px 15px;pointer-events:none;white-space:normal;width:max-content;max-width:95vw}
+[hidden]{display:none!important}
+@media(max-aspect-ratio:1/1){#menu{left:50%;top:71%;width:100%}h1{font-size:12vw}p{font-size:16px}#hint{bottom:18%;font-size:14px}#pulse{bottom:6%;right:8%;padding:21px}button{padding:9px 13px;font-size:14px}#invite{left:77px}}
+@media(max-height:510px){button,#menu section button{font-size:14px;padding:6px 11px}p{font-size:14px;margin:4px auto 10px}#hint{font-size:13px;bottom:8px}#panel,#over{padding:15px}.sub{margin:1px}}
+
+#menu{max-height:98dvh;overflow:auto;scrollbar-width:none}
+#menu,#menu *{touch-action:pan-y}
+#menu .sub{margin:0;padding:8px}
+#menu nav{margin:13px 0 2px}
+#chapter{display:block;margin-bottom:6px}
+#routes{border-color:#bcd2ff9c;background:#18254dbd}
+#sfx,#pause,#resume{position:absolute;top:12px}
+#sfx{right:126px}#pause{left:103px}
+#resume{left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 150vmax #080f29ab}
+.routes,.rows{display:grid;gap:8px;margin:18px 0}.routes button,.rows div{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border-radius:14px}
+.routes button{padding:17px;background:linear-gradient(120deg,#303862,#111a3e)}
+.rows div{font-size:15px;padding:6px 12px;background:#ffffff09}
+.routes strong,.rows b,.gain{color:#ffdb9f}.routes span,.rows span{font-size:14px;color:#c0d4ff;text-align:right}
+#chart,.stats,#tints{margin:10px auto 18px;color:#c3ddff;font-size:16px}
+#tints button{font-size:21px;padding:6px 18px}
+#menu section button{min-width:0;padding:12px 18px;font-size:16px}
+#panel p{font-size:16px;margin:12px 0 18px}
+#hint{pointer-events:none}
+@media(max-width:900px){#sfx{right:110px}#sfx,#pause,#music,#exit,#invite{font-size:13px;padding:8px 12px}#pause{left:82px}#menu section button{padding:10px 12px;font-size:14px}#menu .sub{font-size:14px;padding:6px}#menu section{gap:6px}}
+@media(max-aspect-ratio:1/1){#menu{top:72%;max-height:55dvh;padding:0 7px}#menu p{margin:5px auto 15px}#panel,#over{padding:20px 13px}#hint{max-width:95%;white-space:normal;width:max-content}}
+@media(max-height:510px){#menu section button{padding:6px 10px}#menu nav{margin-top:5px}#menu{width:60%}#hint{max-width:64vw;white-space:normal}}
+
+@media(max-height:450px) and (orientation:landscape){#hint{bottom:4px;font-size:12px}#pulse{bottom:6px}#menu .sub{padding:4px}#menu p{margin-bottom:5px}}
+@media(max-width:370px){#menu .sub{padding:3px;font-size:13px}#invite,#pause{left:64px}#sfx{right:94px}#invite,#pause,#music,#sfx,#exit{padding:7px 9px}}
+</style>
+<canvas></canvas>
+<div id=menu><small id=chapter></small><h1>Afterglow</h1>
+<p id=intro>My sister left a trail of stars.<br>Tonight, we follow it home.</p>
+<section><button class=primary id=play>Begin flight</button><button id=host>Fly together</button></section>
+<nav><button id=routes>More flights</button> <button id=duo>Local duo</button></nav>
+<button class=sub id=journal>Letters</button> · <button class=sub id=collect>Badges</button> · <button class=sub id=rank>Scores</button> · <button class=sub id=guide>Guide</button></div>
+<button id=sfx>FX</button><button hidden id=pause>Pause</button><button hidden id=resume class=primary>Resume flight</button>
+<button id=music>♫ Sound on</button><button hidden id=exit>Leave</button><button hidden id=invite>Invite</button>
+<div id=hint hidden></div><button hidden id=pulse>Pulse</button><div hidden id=panel></div><div hidden id=over></div><div hidden id=toast></div>
+<script src=config.js></script><script src=sdk.js></script><script src=game.js></script></html>
